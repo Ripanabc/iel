@@ -5063,21 +5063,6 @@ document.addEventListener('keydown',function(e){
   if(e.key==='m'||e.key==='M')toggleMenu();
   if(/^[1-9]$/.test(e.key))go(parseInt(e.key,10)-1);
 });
-
-/* Touch swipe */
-var tx=0,ty=0,scrolling=false;
-document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;scrolling=false},{passive:true});
-document.addEventListener('touchmove',function(e){
-  var dx=Math.abs(e.touches[0].clientX-tx);
-  var dy=Math.abs(e.touches[0].clientY-ty);
-  if(dy>dx)scrolling=true;
-},{passive:true});
-document.addEventListener('touchend',function(e){
-  if(scrolling||menuOpen)return;
-  var dx=e.changedTouches[0].clientX-tx;
-  var dy=Math.abs(e.changedTouches[0].clientY-ty);
-  if(Math.abs(dx)>60&&dy<40)dx<0?go(idx+1):go(idx-1);
-},{passive:true});
 })();
 </script>
 </body>
