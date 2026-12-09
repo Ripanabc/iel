@@ -40,7 +40,7 @@ html,body{height:100%;width:100%;background:var(--paper);color:var(--ink);font-f
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 25% 30%,rgba(155,123,168,.06) 0%,transparent 40%),radial-gradient(circle at 75% 70%,rgba(255,107,71,.04) 0%,transparent 50%);opacity:.9}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(45,31,58,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(45,31,58,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,black 20%,transparent 80%)}
 
-.deck{position:fixed;inset:0;overflow:hidden;z-index:1}
+.deck{position:relative;inset:0;z-index:1}
 
 /* Slides — editorial paper-turn transition */
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s var(--eq),visibility .9s,transform .9s var(--eq);z-index:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;transform:translateX(40px)}
@@ -52,7 +52,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;back
 /* === Persistent chrome === */
 .brand{position:fixed;top:32px;left:36px;z-index:100;display:flex;align-items:baseline;gap:10px;font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:22px;letter-spacing:-.01em;color:var(--ink)}
 .brand .mark{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-.brand .sub{font-family:var(--font-mono);font-style:normal;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.brand .sub{font-family:var(--font-mono); to font-style:normal;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);font-weight:500}
 
 .nav{position:fixed;top:28px;right:28px;display:flex;gap:5px;align-items:center;z-index:100;font-family:var(--font-mono)}
 .nav button{background:var(--paper);border:1px solid var(--line);color:var(--ink);cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:0;font-family:inherit;font-size:13px;font-weight:500;transition:all .25s var(--ee)}
@@ -60,10 +60,10 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;back
 .counter{font-size:11px;letter-spacing:.18em;padding:0 14px;color:var(--ink);min-width:62px;text-align:center;background:var(--paper);border:1px solid var(--line);height:36px;display:flex;align-items:center;justify-content:center}
 .counter strong{font-weight:500;color:var(--accent)}
 
-.section-tag{position:fixed;bottom:32px;left:36px;z-index:100;font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center;pointer-events:none}
+.section-tag{position:relative;bottom:32px;left:36px;z-index:100;font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center;pointer-events:none}
 .section-tag .pip{width:5px;height:5px;border-radius:50%;background:var(--accent)}
 
-.tm-credit{position:fixed;bottom:32px;right:36px;z-index:100;font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);text-decoration:none;display:flex;gap:8px;align-items:center;transition:color .25s}
+.tm-credit{position: relatively;bottom:32px;right:36px;z-index:100;font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);text-decoration:none;display:flex;gap:8px;align-items:center;transition:color .25s}
 .tm-credit:hover{color:var(--ink)}
 .tm-credit .tm-dot{width:5px;height:5px;border-radius:50%;background:var(--mute)}
 
